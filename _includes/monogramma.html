@@ -1,7 +1,0 @@
-{%- comment -%} Foto (se impostata in _data/profilo.yml) oppure l'icona del logo {%- endcomment -%}
-{%- assign p = site.data.profilo -%}
-{%- if p.foto and p.foto != "" -%}
-<img src="{{ p.foto | relative_url }}" alt="" width="96" height="96">
-{%- else -%}
-{% include logo-icona.html %}
-{%- endif -%}
