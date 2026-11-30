@@ -1,0 +1,44 @@
+{%- assign p = site.data.profilo -%}
+{%- assign temi = site.temi | sort: "ordine" -%}
+{%- assign mail = p.email | default: p.contatti.email | strip -%}
+{%- assign azione = p.contatti.form_action | strip -%}
+<section class="sezione" id="contatti">
+  <div class="wrap">
+  <div class="contatto">
+    <svg class="contatto-onda" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+      <path class="onda-asse" d="M0 70 H1200"/>
+      <path class="onda" d="M0 70 C50 20 100 20 150 70 S250 120 300 70 S400 20 450 70 S550 120 600 70 S700 20 750 70 S850 120 900 70 S1000 20 1050 70 S1150 120 1200 70"/>
+    </svg>
+    <div class="contatto-intro reveal">
+      <p class="occhiello">Contatti</p>
+      <h2>Parliamo del <em>tuo sito.</em></h2>
+      <p>Scegli un tema o raccontami la tua attività: ti rispondo con una proposta chiara, con tempi e costi.</p>
+      <ul class="contatto-info">
+        {% if p.contatti.risposta != "" %}<li>{{ p.contatti.risposta }}</li>{% endif %}
+        {% if mail != "" %}<li><a href="mailto:{{ mail }}">{{ mail }}</a></li>{% endif %}
+      </ul>
+    </div>
+    {% if azione != "" or mail != "" %}
+    <form class="modulo reveal" {% if azione != "" %}action="{{ azione }}" method="POST"{% else %}data-mailto="{{ mail }}"{% endif %} data-contatto>
+      <div class="campi-2">
+        <label class="campo"><span>Nome e cognome</span><input type="text" name="nome" autocomplete="name" required></label>
+        <label class="campo"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+      </div>
+      <label class="campo"><span>Tema di interesse</span>
+        <select name="tema" data-tema-scelto>
+          <option value="">Non ho ancora deciso</option>
+          {% for t in temi %}<option value="{{ t.slug }}">{{ t.nome }} · {{ t.categoria }}</option>{% endfor %}
+          <option value="su-misura">Sito su misura</option>
+        </select>
+      </label>
+      <label class="campo"><span>La tua attività</span><textarea name="messaggio" rows="4" required placeholder="Di cosa ti occupi, cosa vorresti nel sito, se hai già un dominio…"></textarea></label>
+      <label class="consenso"><input type="checkbox" required><span>Ho letto l'<a href="{{ '/cookie-policy/' | relative_url }}">informativa privacy</a> e acconsento a essere ricontattato.</span></label>
+      <button class="btn btn-chiaro" data-magnetic type="submit">Invia la richiesta <span aria-hidden="true">→</span></button>
+    </form>
+    {% else %}
+    {%- comment -%} Nessun recapito impostato: nessun messaggio tecnico ai visitatori, solo i link disponibili {%- endcomment -%}
+    {% if p.github != "" or p.linkedin != "" %}<div class="modulo modulo-vuoto reveal"><p>Scrivimi dai miei profili: ti rispondo lì.</p><div class="azioni">{% if p.github != "" %}<a class="btn btn-chiaro" data-magnetic href="{{ p.github }}" target="_blank" rel="noopener">GitHub ↗</a>{% endif %}{% if p.linkedin != "" %}<a class="btn btn-chiaro" data-magnetic href="{{ p.linkedin }}" target="_blank" rel="noopener">LinkedIn ↗</a>{% endif %}</div></div>{% endif %}
+    {% endif %}
+  </div>
+  </div>
+</section>

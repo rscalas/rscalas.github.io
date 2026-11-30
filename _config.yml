@@ -1,0 +1,76 @@
+# ------------------------------------------------------------
+#  Configurazione del sito personale
+#  (i contenuti sono in _data/profilo.yml)
+# ------------------------------------------------------------
+title: "Roberto Scalas"
+description: >-
+  Siti vetrina e temi Jekyll veloci, eleganti e facili da gestire.
+  Laureato in Matematica e fondatore di Pimath.
+tagline: "Siti vetrina e temi Jekyll"   # titolo breve per Google: «Roberto Scalas | Siti vetrina e temi Jekyll»
+lang: it_IT
+locale: it_IT
+
+# Dominio definitivo (es. https://www.tuonome.it) – serve per SEO e sitemap
+url: "https://rscalas.it"
+baseurl: ""
+
+# Autore e profili: jekyll-seo-tag li usa per i dati strutturati (Person) letti da Google
+author: "Roberto Scalas"
+social:
+  name: "Roberto Scalas"
+  links:
+    - "https://github.com/rscalas"
+
+# Blog: indirizzo degli articoli (es. /blog/perche-jekyll/)
+permalink: /blog/:title/
+feed:
+  path: feed.xml
+
+# Temi Jekyll: una scheda per tema in _temi/ (pagina /temi/nome-tema/)
+collections:
+  temi:
+    output: true
+    permalink: /temi/:name/
+
+# Immagine per le anteprime dei link condivisi (WhatsApp, Facebook, LinkedIn…)
+defaults:
+  - scope: { path: "" }
+    values:
+      image: /assets/images/social.jpg
+  - scope: { path: "", type: posts }
+    values:
+      layout: post
+  - scope: { path: "", type: temi }
+    values:
+      layout: tema
+  # Le demo dei temi non vanno nella sitemap né nei risultati di Google
+  - scope: { path: "demo" }
+    values:
+      sitemap: false
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+sass:
+  style: compressed
+  sass_dir: _sass
+  sourcemap: never
+
+# Comprime HTML e JavaScript a ogni compilazione (vedi _plugins/comprimi.rb)
+comprimi: true
+
+include:
+  - .nojekyll
+
+exclude:
+  - strumenti
+  - node_modules
+  - package.json
+  - package-lock.json
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - .bundle

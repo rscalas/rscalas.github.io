@@ -1,0 +1,176 @@
+# ------------------------------------------------------------
+#  I TUOI DATI – modifica qui, la pagina si aggiorna da sola
+#  (i campi lasciati vuoti "" vengono nascosti)
+# ------------------------------------------------------------
+nome: "Roberto Scalas"
+foto: ""                           # es. "/assets/images/foto.jpg" (quadrata): sostituisce le iniziali nel logo
+ruolo: "Siti web e temi Jekyll"
+disponibile: true                  # mostra il badge verde "Disponibile per nuovi progetti"
+frase: "Siti vetrina e temi Jekyll per studi professionali e attività locali: veloci, sicuri, senza database e modificabili da un solo file di testo."
+
+email: "info@rscalas.it"                          # es. nome@dominio.it
+github: "https://github.com/rscalas"
+
+# Dati per la cookie policy (/cookie-policy/): i campi vuoti "" vengono nascosti
+titolare:
+  nome: "Roberto Scalas"
+  indirizzo: ""                    # es. "Via Roma 1, 09100 Cagliari" (facoltativo)
+  partita_iva: ""                  # es. "01234567890" (facoltativo, se hai partita IVA)
+hosting: ""                        # es. "GitHub Pages" o il nome del tuo provider
+cookie_policy_aggiornata: "26 novembre 2026"
+
+# Google Analytics 4: inserisci l'ID di misurazione (es. "G-AB12CD34EF").
+# Con un ID attivo compaiono il banner di consenso e "Preferenze cookie"; lo script di Google parte solo dopo "Accetta".
+# Con "G-XXXXXXXXXX" (esempio) il banner si vede ma non viene caricato nulla da Google. Vuoto "" = niente banner, niente Analytics.
+google_analytics: "G-XXXXXXXXXX"
+linkedin: ""
+
+formazione:
+  titolo: "Laurea in Matematica"
+  ateneo: ""                       # es. "Università degli Studi di Cagliari"
+  anno: ""                         # es. "2024"
+  testo: "La matematica mi ha insegnato a cercare la soluzione più semplice ed elegante. È lo stesso metodo che uso per costruire siti: niente di superfluo, tutto al posto giusto."
+
+# ------------------------------------------------------------
+#  APERTURA DELLA HOME
+#  titolo: le parole tra <em> e </em> compaiono in corsivo
+#  vetrina: i temi (nome del file in _temi/) mostrati accanto al titolo
+# ------------------------------------------------------------
+hero:
+  titolo: "Siti web professionali, <em>pronti da provare.</em>"
+  testo: "Temi Jekyll eleganti e velocissimi per studi professionali, studi medici e attività locali. Scegli il tema, provalo dal vivo e lo adatto alla tua attività: online in pochi giorni, senza database né manutenzione."
+  vetrina: ["toga", "respiro", "bancone"]
+  punti: ["Demo navigabili", "Nessun database", "Privacy e cookie in regola", "Modificabile da un file di testo"]
+
+# Settori serviti (striscia sotto l'apertura)
+settori: ["Studi legali", "Studi medici", "Psicologi e psichiatri", "Veterinari", "Bar e caffetterie", "Professionisti"]
+
+# ------------------------------------------------------------
+#  OFFERTA (due formule). prezzo: vuoto "" per nasconderlo
+# ------------------------------------------------------------
+offerta:
+  - titolo: "Tema pronto"
+    sottotitolo: "La via più rapida"
+    testo: "Parti da un tema del catalogo: lo personalizzo con i tuoi testi, colori, orari e contatti."
+    punti: ["Scelta tra i temi del catalogo", "Personalizzazione di colori e sezioni", "Pubblicazione sul tuo dominio", "Cookie policy e privacy incluse"]
+    prezzo: ""
+    evidenza: true
+  - titolo: "Sito su misura"
+    sottotitolo: "Per esigenze particolari"
+    testo: "Un progetto costruito da zero, con struttura, grafica e funzioni pensate per la tua attività."
+    punti: ["Analisi delle esigenze", "Grafica e struttura dedicate", "Funzioni specifiche (menu, prenotazioni, schede)", "Affiancamento dopo la pubblicazione"]
+    prezzo: ""
+    evidenza: false
+
+# Metodo di lavoro (4 passaggi)
+metodo:
+  - titolo: "Scegli e prova"
+    testo: "Apri le demo, guardale su computer e telefono e scegli il tema più vicino alla tua attività."
+  - titolo: "Raccogliamo i contenuti"
+    testo: "Mi mandi testi, foto, orari e contatti: ti guido io con un elenco chiaro di cosa serve."
+  - titolo: "Anteprima privata"
+    testo: "Adatto il tema e ti mostro il sito completo in un indirizzo privato, da rivedere con calma."
+  - titolo: "Online"
+    testo: "Pubblico il sito sul tuo dominio con hosting sicuro e veloce, cookie policy e privacy in regola."
+
+# Chi sono: testo esteso (la formazione è più sotto)
+chi_sono:
+  testo: "Sono Roberto Scalas, laureato in Matematica. Realizzo siti vetrina con Jekyll per professionisti e attività locali, e ho fondato Pimath e Spinfish, due progetti editoriali dedicati alla matematica e alla pesca sportiva. Lavoro con un metodo preciso: poche sezioni chiare, testi comprensibili e nessun elemento superfluo."
+  numeri:
+    - { valore: "2", etichetta: "progetti editoriali fondati" }
+    - { valore: "5", etichetta: "lingue di Pimath" }
+    - { valore: "9", etichetta: "temi nel catalogo" }
+
+# ------------------------------------------------------------
+#  SITI FONDATI
+# ------------------------------------------------------------
+siti_fondati:
+  - nome: "Pimath"
+    logo: "/assets/images/pimath-logo.png"
+    testo: "Teoria ed esercizi svolti passo passo di matematica universitaria, a partire da Analisi Matematica 1: spiegazioni chiare per studiare e prepararsi agli esami."   # ← descrivi Pimath con parole tue
+    url: "https://www.pimath.xyz"
+    tag: ["Matematica", "Divulgazione"]
+    tecnologie: ["Drupal 11", "Nginx", "Debian", "VPS"]
+    domini:                        # versioni linguistiche mostrate come chip
+      - { lingua: "it", nome: "pimath.it", url: "https://pimath.it" }
+      - { lingua: "en", nome: "pimath.xyz", url: "https://www.pimath.xyz" }
+      - { lingua: "fr", nome: "pimath.fr", url: "https://pimath.fr" }
+      - { lingua: "es", nome: "pimath.es", url: "https://pimath.es" }
+      - { lingua: "pt", nome: "pimath.pt", url: "https://pimath.pt" }
+
+  - nome: "Spinfish"
+    logo: "/assets/images/spinfish-logo.png"
+    testo: "Guide complete alla pesca a spinning dal mare: specie, tecniche, esche artificiali e attrezzatura, con schede illustrate."   # ← descrivi Spinfish con parole tue
+    url: "https://spinfish.it/"
+    tag: ["Pesca a spinning", "Mare", "Esche artificiali"]
+    tecnologie: ["Drupal 11", "Nginx", "Debian", "VPS"]
+
+# ------------------------------------------------------------
+#  SITI REALIZZATI (lavori fatti per clienti)
+# ------------------------------------------------------------
+siti_realizzati:
+  - nome: "Ambulatorio Veterinario Dott. Marco Scalas"
+    luogo: "Quartucciu (CA)"
+    testo: "Sito one page per l'ambulatorio: servizi, orari con stato «aperto ora» in tempo reale, FAQ, mappa caricata solo con il consenso e cookie policy."
+    url: "https://dottscalas.it"
+    immagine: "/assets/images/template-veterinario.webp"
+    immagine_mobile: "/assets/images/template-veterinario-mobile.webp"
+    tecnologie: ["Jekyll", "GitHub Pages", "Sass", "JavaScript"]
+    tema: "Ambulatorio veterinario"      # tema Jekyll da cui è nato (vuoto se su misura)
+
+# ------------------------------------------------------------
+#  TEMI JEKYLL
+#  Ogni tema è un file in _temi/ (scheda, anteprima dal vivo, immagini).
+#  Qui solo i testi del catalogo e l'ordine dei filtri.
+# ------------------------------------------------------------
+catalogo:
+  titolo: "Temi pronti da provare"
+  intro: "Ogni tema ha una demo navigabile: aprila, prova i colori, guardala su computer e telefono. Poi lo personalizzo con i tuoi contenuti."
+  in_home: 6                       # quanti temi mostrare in home (gli altri nella pagina /temi/)
+  categorie: ["Studi professionali", "Salute e benessere", "Bar e ristorazione"]
+  # Prezzo indicativo mostrato nelle schede (vuoto "" per nasconderlo)
+  prezzo_da: ""                    # es. "da 390 €"
+
+# Il riquadro "in lavorazione" mostra che stai preparando un nuovo tema (lascia vuoto per nasconderlo)
+prossimo_tema: "Il prossimo tema"   # es. "Ristoranti e locali"
+
+# ------------------------------------------------------------
+#  BLOG (pagina /blog/, articoli in _posts/)
+#  Ogni articolo indica la sua "categoria": deve essere uno dei nomi qui sotto.
+#  simbolo: compare nella copertina quando l'articolo non ha un'immagine
+#  sfondo: menta, burro o neutro
+# ------------------------------------------------------------
+blog:
+  titolo: "Appunti su web e matematica"
+  intro: "Guide pratiche per chi ha un piccolo sito, scelte tecniche spiegate senza gergo e qualche dimostrazione fatta con un disegno."
+  in_home: 3                       # quanti articoli mostrare in home (0 = nessuno)
+  categorie:
+    - { nome: "Web", simbolo: "</>", sfondo: "menta" }
+    - { nome: "Guide", simbolo: "✓", sfondo: "neutro" }
+    - { nome: "Matematica", simbolo: "∑", sfondo: "burro" }
+
+# ------------------------------------------------------------
+#  CONTATTI
+#  Il modulo invia a form_action (es. Formspree: https://formspree.io/f/xxxx).
+#  Se form_action è vuoto, il modulo apre il programma di posta verso "email" (in alto).
+# ------------------------------------------------------------
+contatti:
+  form_action: ""
+  risposta: "Rispondo di solito entro 24 ore lavorative."
+
+# ------------------------------------------------------------
+#  DOMANDE FREQUENTI (home)
+# ------------------------------------------------------------
+faq:
+  - domanda: "Posso provare un tema prima di sceglierlo?"
+    risposta: "Sì: ogni tema ha una demo navigabile con dati di esempio. Puoi aprirla a schermo intero, vederla come su tablet e telefono e, dove previsto, cambiare colori e aperture dal pannello «Varianti»."
+  - domanda: "Cosa succede dopo che ho scelto il tema?"
+    risposta: "Mi mandi testi, foto, orari e contatti; adatto colori e sezioni alla tua attività e ti mostro un'anteprima privata. Quando sei soddisfatto, pubblico il sito sul tuo dominio."
+  - domanda: "Potrò modificare i contenuti da solo?"
+    risposta: "Sì. Orari, servizi, menu e testi stanno in un unico file di testo, commentato in italiano. Per modifiche più grandi posso occuparmene io."
+  - domanda: "Servono un database o aggiornamenti di sicurezza?"
+    risposta: "No. Un sito Jekyll è fatto di pagine statiche: niente database, niente plugin da aggiornare, tempi di caricamento minimi e hosting anche gratuito (ad esempio GitHub Pages)."
+  - domanda: "Il sito sarà in regola con privacy e cookie?"
+    risposta: "Ogni tema nasce senza cookie di profilazione: mappe e servizi esterni si caricano solo con il consenso, e la cookie policy si aggiorna in base a ciò che usi."
+  - domanda: "E se nessun tema fa per me?"
+    risposta: "Possiamo partire da zero, oppure il tuo progetto può diventare il prossimo tema del catalogo."

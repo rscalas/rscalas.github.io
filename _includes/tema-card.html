@@ -1,0 +1,18 @@
+{%- comment -%} Card di un tema. Parametri: t (documento di _temi) {%- endcomment -%}
+{%- assign t = include.t -%}
+{%- assign prova = '/anteprima/?tema=' | append: t.slug -%}
+<article class="tcard reveal" data-categoria="{{ t.categoria | slugify }}" data-nome="{{ t.nome | downcase }} {{ t.categoria | downcase }} {{ t.ideale_per | join: ' ' | downcase }}">
+  <a class="tcard-img" href="{% if t.demo != '' %}{{ prova | relative_url }}{% else %}{{ t.url | relative_url }}{% endif %}" aria-label="{% if t.demo != '' %}Prova dal vivo il tema {{ t.nome }}{% else %}Scheda del tema {{ t.nome }}{% endif %}">
+    <img src="{{ t.immagine_desktop | relative_url }}" alt="" width="1200" height="750" loading="lazy" decoding="async">
+    {% if t.demo != '' %}<span class="tcard-prova">Prova dal vivo <span aria-hidden="true">↗</span></span>{% endif %}
+  </a>
+  <div class="tcard-body">
+    <p class="tcard-meta"><span>{{ t.categoria }}</span>{% if t.nuovo %}<span class="badge">Nuovo</span>{% endif %}</p>
+    <h3><a href="{{ t.url | relative_url }}">{{ t.nome }}</a></h3>
+    <p class="tcard-testo">{{ t.descrizione }}</p>
+    <div class="tcard-piede">
+      {% if t.colori %}<ul class="tcard-colori" aria-label="Colori del tema">{% for c in t.colori limit: 5 %}<li style="--c:{{ c }}"></li>{% endfor %}</ul>{% endif %}
+      <a class="freccia" href="{{ t.url | relative_url }}">Dettagli <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</article>

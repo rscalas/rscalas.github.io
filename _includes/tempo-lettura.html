@@ -1,0 +1,4 @@
+{%- assign parole = include.testo | strip_html | number_of_words -%}
+{%- assign minuti = parole | plus: 199 | divided_by: 200 -%}
+{%- if minuti < 1 %}{% assign minuti = 1 %}{% endif -%}
+{{ minuti }} min

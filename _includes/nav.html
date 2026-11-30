@@ -1,0 +1,19 @@
+{% assign p = site.data.profilo %}
+{% if page.url == '/' %}{% assign home = '' %}{% else %}{% assign home = '/' | relative_url %}{% endif %}
+<header class="nav" data-nav>
+  <div class="wrap nav-inner">
+    <a class="marchio" href="{{ '/' | relative_url }}" aria-label="{{ p.nome }} – home">
+      <span class="marchio-segno" aria-hidden="true">{% include monogramma.html %}</span>
+      <span class="marchio-testo"><strong>{{ p.nome }}</strong><small>{{ p.ruolo }}</small></span>
+    </a>
+    <button class="nav-toggle" aria-controls="menu" aria-expanded="false" aria-label="Apri il menu"><span></span><span></span></button>
+    <nav id="menu" class="nav-links" aria-label="Menu principale">
+      <a href="{{ '/temi/' | relative_url }}"{% if page.url contains '/temi/' %} class="is-active"{% if page.url == '/temi/' %} aria-current="page"{% endif %}{% endif %}>Temi</a>
+      <a href="{{ home }}#servizi">Servizi</a>
+      <a href="{{ home }}#lavori">Lavori</a>
+      <a href="{{ home }}#chi-sono">Chi sono</a>
+      <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' %} class="is-active"{% if page.url == '/blog/' %} aria-current="page"{% endif %}{% endif %}>Blog</a>
+      <a class="btn btn-primario btn-piccolo" href="{{ home }}#contatti">Richiedi un preventivo</a>
+    </nav>
+  </div>
+</header>

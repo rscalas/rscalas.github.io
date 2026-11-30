@@ -1,0 +1,41 @@
+{% assign p = site.data.profilo %}
+{% if page.url == '/' %}{% assign home = '' %}{% else %}{% assign home = '/' | relative_url %}{% endif %}
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-col footer-about">
+      <a class="marchio marchio-chiaro" href="{{ '/' | relative_url }}" aria-label="{{ p.nome }} – home">
+        <span class="marchio-segno" aria-hidden="true">{% include monogramma.html %}</span>
+        <span class="marchio-testo"><strong>{{ p.nome }}</strong><small>{{ p.ruolo }}</small></span>
+      </a>
+      <p>{{ p.frase }}</p>
+      {% if p.disponibile %}<p class="footer-stato"><span class="pallino"></span>Disponibile per nuovi progetti</p>{% endif %}
+    </div>
+    <div class="footer-col">
+      <h3>Temi</h3>
+      <ul>{% assign temi_f = site.temi | sort: "ordine" %}{% for t in temi_f limit: 6 %}<li><a href="{{ t.url | relative_url }}">{{ t.nome }}</a></li>{% endfor %}<li><a href="{{ '/temi/' | relative_url }}">Tutto il catalogo</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h3>Sito</h3>
+      <ul>
+        <li><a href="{{ home }}#servizi">Servizi</a></li>
+        <li><a href="{{ home }}#lavori">Lavori</a></li>
+        <li><a href="{{ home }}#chi-sono">Chi sono</a></li>
+        {% if site.posts.size > 0 %}<li><a href="{{ '/blog/' | relative_url }}">Blog</a></li>{% endif %}
+        {% for s in p.siti_fondati %}{% if s.url != '' %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.nome }} ↗</a></li>{% endif %}{% endfor %}
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Contatti</h3>
+      <ul>
+        {% if p.email != "" %}<li><a href="mailto:{{ p.email }}">{{ p.email }}</a></li>{% endif %}
+        <li><a href="{{ home }}#contatti">Modulo di contatto</a></li>
+        {% if p.github != "" %}<li><a href="{{ p.github }}" target="_blank" rel="noopener">GitHub ↗</a></li>{% endif %}
+        {% if p.linkedin != "" %}<li><a href="{{ p.linkedin }}" target="_blank" rel="noopener">LinkedIn ↗</a></li>{% endif %}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; {{ site.time | date: "%Y" }} {{ p.nome }}{% if p.titolare.partita_iva != "" %} · P. IVA {{ p.titolare.partita_iva }}{% endif %}</span>
+    <span><a href="{{ '/cookie-policy/' | relative_url }}">Privacy e cookie</a>{% if p.google_analytics != "" %} · <button class="link-btn" type="button" data-preferenze>Preferenze cookie</button>{% endif %}{% if site.posts.size > 0 %} · <a href="{{ '/feed.xml' | relative_url }}">RSS</a>{% endif %}</span>
+  </div>
+</footer>
